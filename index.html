@@ -4,18 +4,19 @@
   Everything you need to replace is written in [square brackets].
   Search for "[" in your editor and work down the page.
   Your games, itch.io links and descriptions go in my-games.js.
+  Your roles, music, art and writing go in my-roles.js.
   Colours are at the top of style.css. The mini game is in game.js.
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[Your Name], game developer</title>
-  <meta name="description" content="Games and prototypes by [Your Name], a game developer looking for [type of role].">
+  <title>Jason Ip, game developer</title>
+  <meta name="description" content="Games and prototypes by Jason Ip, a team lead and game developer in Hong Kong looking for an internship in game development or project management.">
 
   <!-- What people see when you paste your link into LinkedIn, Discord, etc. -->
-  <meta property="og:title" content="[Your Name], game developer">
-  <meta property="og:description" content="Games and prototypes by [Your Name].">
+  <meta property="og:title" content="Jason Ip, game developer">
+  <meta property="og:description" content="Games and prototypes by Jason Ip.">
 
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,9 +28,14 @@
   <a class="skip" href="#work">Skip to my games</a>
 
   <header class="top wrap">
-    <a class="name" href="#">[Your Name]</a>
+    <a class="name" href="#">Jason Ip</a>
     <nav aria-label="Main">
-      <a href="#work">Games</a>
+      <div class="menu">
+        <button id="games-button" type="button" aria-expanded="false" aria-controls="games-menu">Games</button>
+        <ul id="games-menu" hidden></ul>
+      </div>
+      <a href="#studio">Studio</a>
+      <a href="#skills">Skills</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -38,13 +44,21 @@
   <main>
     <!-- INTRO: say what you do and what job you want, in two sentences. -->
     <section class="intro wrap">
-      <h1>I make [kind of games] in Unity.</h1>
+      <!-- To change what the headline swaps between, edit the data-words list.
+           The "sr-only" line is what screen readers say, so keep it matching. -->
+      <h1>
+        <span class="sr-only">I make roguelikes, puzzle games, shooter games and survival games in Unity.</span>
+        <span aria-hidden="true">I make
+          <span class="genre" id="genre" data-words="roguelikes, puzzle games, shooter games, survival games">roguelikes</span>
+          in Unity.</span>
+      </h1>
       <div class="intro-side">
-        <p>I'm a [gameplay programmer / level designer / solo developer] based in [city], looking for [junior role / internship].</p>
+        <p>I'm a team lead in Hong Kong who also programs, composes, writes and makes art. I'm looking for an internship in game development or project management.</p>
         <p class="actions">
           <a class="button" href="#work">See my games</a>
           <!-- Save your CV as assets/cv.pdf and this link will work. -->
           <a href="assets/cv.pdf">Download CV</a>
+          <a href="https://www.linkedin.com/in/jason-ip-96766a365/">LinkedIn</a>
         </p>
       </div>
     </section>
@@ -66,11 +80,40 @@
       </div>
     </section>
 
+    <section class="studio" id="studio">
+      <div class="wrap studio-grid">
+        <div>
+          <!-- Got a logo? Put it in assets and add this line above the heading:
+               <img src="assets/scrap-games.png" alt="" width="160"> -->
+          <h2>Scrap Games Ltd</h2>
+          <p>I founded Scrap Games Ltd to publish my own games. I'm team lead in a team of nine, and we're working towards our first release.</p>
+        </div>
+        <div id="team" class="team" role="img" aria-label="Nine block characters, one for each person on the team. One is orange: that's me."></div>
+        <dl>
+          <div><dt>What we're making</dt><dd>[One sentence about your current project.]</dd></div>
+          <div><dt>How we work</dt><dd>[How you plan and share out the work, and the tools you use.]</dd></div>
+        </dl>
+      </div>
+    </section>
+
     <!-- GAMES: edit these in my-games.js, not here. -->
-    <section class="work wrap" id="work">
-      <h2>Games</h2>
-      <div id="games-list"></div>
-      <noscript><p>Turn on JavaScript to see my games here.</p></noscript>
+    <section class="work" id="work">
+      <div class="wrap work-grid">
+        <div class="now">
+          <h2 class="sr-only">Games</h2>
+          <p class="now-word" aria-hidden="true">I make <span class="genre" id="level-word"></span></p>
+          <nav id="level-links" class="level-links" aria-label="Genres"></nav>
+        </div>
+        <div id="games-list"></div>
+      </div>
+      <noscript><p class="wrap">Turn on JavaScript to see my games here.</p></noscript>
+    </section>
+
+    <!-- SKILLS: edit these in my-roles.js, not here. -->
+    <section class="skills-section wrap" id="skills">
+      <h2>Choose your Jason</h2>
+      <div id="role-tabs" class="roles" role="tablist" aria-label="Roles"></div>
+      <div id="role-panel" class="role-panel" role="tabpanel"></div>
     </section>
 
     <section class="about wrap" id="about">
@@ -81,6 +124,7 @@
       </div>
       <!-- Only list things you'd be happy to answer interview questions about. -->
       <dl class="skills">
+        <div><dt>Roles</dt><dd>Team lead, programming, music, art, writing</dd></div>
         <div><dt>Engines</dt><dd>Unity</dd></div>
         <div><dt>Languages</dt><dd>C#</dd></div>
         <div><dt>Tools</dt><dd>[Git, Blender, Aseprite]</dd></div>
@@ -94,12 +138,15 @@
       <h2>Want to work together?</h2>
       <!-- Change the address in BOTH places on this line. -->
       <p><a class="email" href="mailto:you@example.com">you@example.com</a></p>
-      <p class="links"><a href="#">GitHub</a> <a href="#">itch.io</a> <a href="#">LinkedIn</a></p>
+      <p class="links"><a href="#">GitHub</a> <a href="#">itch.io</a> <a href="https://www.linkedin.com/in/jason-ip-96766a365/">LinkedIn</a></p>
     </div>
   </footer>
 
+  <script src="headline.js"></script>
   <script src="my-games.js"></script>
   <script src="show-games.js"></script>
+  <script src="my-roles.js"></script>
+  <script src="show-roles.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

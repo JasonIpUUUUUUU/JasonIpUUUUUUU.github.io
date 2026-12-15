@@ -1,0 +1,115 @@
+// The character select in the Skills section, and the Scrap Games team.
+// The words are in my-roles.js. You shouldn't need to edit this.
+
+{
+  // Every character is the block from the mini game, holding something.
+  const body = '<path class="body" d="M12 16h24v30H12z"/><path class="visor" d="M22 23h10v6H22z"/>';
+  const props = {
+    lead: '<path d="M42 6h3v40h-3zM45 6h14v10H45z"/>',
+    programmer: '<path d="m47 22-7 9 7 9 3-2-5-7 5-7zM53 22l-3 2 5 7-5 7 3 2 7-9z"/>',
+    composer: '<path d="M48 9h5v31h-5zM40 33h10v9H40zM53 9h4v5h4v10h-4v-5h-4z"/>',
+    artist: '<path d="M49 4h5v22h-5zM47 26h9v5h-9zM48 31h7v8l-3 6-4-6z"/>',
+    writer: '<path d="M41 14h19v28H41zM45 20v3h11v-3zM45 27v3h11v-3zM45 34v3h7v-3z" fill-rule="evenodd"/>',
+  };
+
+  const tabs = document.getElementById("role-tabs");
+  const panel = document.getElementById("role-panel");
+
+  function makeProof(role) {
+    const proof = make("div", "proof");
+    for (const track of role.tracks || []) {
+      const figure = make("figure");
+      const audio = make("audio");
+      audio.controls = true;
+      audio.preload = "none";
+      audio.src = track.file;
+      figure.append(make("figcaption", "", track.title), audio);
+      proof.append(figure);
+    }
+    for (const picture of role.images || []) {
+      const image = make("img");
+      image.src = picture.file;
+      image.alt = picture.alt || "";
+      proof.append(image);
+    }
+    if (role.code) {
+      const block = make("pre");
+      block.tabIndex = 0; // lets keyboard users scroll long lines
+      block.append(make("code", "", role.code.trim()));
+      proof.append(block);
+    }
+    if (role.writing) proof.append(make("blockquote", "", role.writing.trim()));
+    if (role.links?.length) {
+      const links = make("p", "links");
+      links.append(...role.links.map((link) => makeLink(link.url, link.text)));
+      proof.append(links);
+    }
+    if (!proof.children.length) {
+      const empty = make("div", "blockout");
+      empty.append(make("span", "", role.placeholder || "Add some proof"));
+      proof.append(empty);
+    }
+    return proof;
+  }
+
+  function pick(index) {
+    const role = MY_ROLES[index];
+    [...tabs.children].forEach((tab, i) => {
+      tab.setAttribute("aria-selected", String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+    });
+    const words = make("div");
+    words.append(make("h3", "", role.name), make("p", "", role.text));
+    panel.setAttribute("aria-labelledby", tabs.children[index].id);
+    panel.replaceChildren(words, makeProof(role));
+  }
+
+  MY_ROLES.forEach((role, i) => {
+    const tab = make("button", "role");
+    tab.type = "button";
+    tab.id = `role-${i}`;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", "role-panel");
+    tab.innerHTML = `<svg viewBox="0 0 64 48" aria-hidden="true">${body}${props[role.icon] || ""}</svg>`;
+    tab.append(make("span", "", role.name));
+    tab.addEventListener("click", () => {
+      pick(i);
+      if (!lessMotion.matches) hop(tab.querySelector("svg"));
+    });
+    tabs.append(tab);
+  });
+
+  function hop(element) {
+    element.animate(
+      [{ transform: "none", easing: "ease-out" }, { transform: "translateY(-22%)", easing: "ease-in" }, { transform: "none" }],
+      { duration: 320 },
+    );
+  }
+
+  // Arrow keys move between characters, like a real character select.
+  tabs.addEventListener("keydown", (event) => {
+    const now = [...tabs.children].indexOf(document.activeElement);
+    const last = MY_ROLES.length - 1;
+    const next = {
+      ArrowRight: now === last ? 0 : now + 1,
+      ArrowLeft: now === 0 ? last : now - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs.children[next].focus();
+    tabs.children[next].click();
+  });
+
+  pick(0);
+
+  // The nine Scrap Games characters drop in the first time you reach them.
+  const team = document.getElementById("team");
+  team.innerHTML = `<svg viewBox="12 16 24 30">${body}</svg>`.repeat(9);
+  new IntersectionObserver((entries, watcher) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    watcher.disconnect();
+    if (!lessMotion.matches) [...team.children].forEach((person, i) => dropIn(person, i * 70));
+  }, { threshold: 0.4 }).observe(team);
+}
