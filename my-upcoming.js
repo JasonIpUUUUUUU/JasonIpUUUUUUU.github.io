@@ -3,8 +3,9 @@ const MY_UPCOMING = [
     title: "Scrapmancer",
     summary: "A roguelike I'm making with Scrap Games Ltd.",
 
-    // WRITE HERE: what the player does, what makes it different, and your part in it.
-    description: `In a world where trash has overtaken half the country, you are a mercenary ordered to help clean up the world and slay the heretic behind this all. Combine pieces of trash you obtain into progressively stronger and unique weapons and discover more about yourself, your king and your world.`,
+   
+    description: `Story: In a world where trash has overtaken half the country, you are a mercenary ordered to help clean up the world and slay the heretic behind this all.
+    Gameplay: topdown roguelike shooter similar to Binding of Isaac, but you attack via trash weapons formed through combining up to 3 pieces of trash you obtain during gameplay. All combinations lead to a different weapon with a different passive ability when not equipped and a different active ability when equipped`,
 
     banner: "assets/scrapmancer-banner.webp",
     bannerAlt: "Scrapmancer logo beside a masked character in a brown, pointed hat",
