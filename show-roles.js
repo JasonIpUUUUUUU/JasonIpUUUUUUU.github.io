@@ -9,7 +9,7 @@
     programmer: '<path d="m47 22-7 9 7 9 3-2-5-7 5-7zM53 22l-3 2 5 7-5 7 3 2 7-9z"/>',
     composer: '<path d="M48 9h5v31h-5zM40 33h10v9H40zM53 9h4v5h4v10h-4v-5h-4z"/>',
     artist: '<path d="M49 4h5v22h-5zM47 26h9v5h-9zM48 31h7v8l-3 6-4-6z"/>',
-    writer: '<path d="M41 14h19v28H41zM45 20v3h11v-3zM45 27v3h11v-3zM45 34v3h7v-3z" fill-rule="evenodd"/>',
+    social: '<path d="M41 8h19v34H41zM44 12v23h13V12zM49 37v2h3v-2z" fill-rule="evenodd"/><path d="m47 18 8 5.5-8 5.5z"/>',
   };
 
   const tabs = document.getElementById("role-tabs");
@@ -24,6 +24,26 @@
       audio.preload = "none";
       audio.src = track.file;
       figure.append(make("figcaption", "", track.title), audio);
+      proof.append(figure);
+    }
+    // BandLab's player only loads once someone picks this role.
+    for (const track of role.bandlab || []) {
+      const figure = make("figure");
+      const player = make("iframe");
+      player.src = `https://www.bandlab.com/embed/?id=${track.id}`;
+      player.title = `BandLab player: ${track.title}`;
+      figure.append(make("figcaption", "", track.title), player);
+      proof.append(figure);
+    }
+    if (role.sprites) {
+      const figure = make("figure");
+      const sheet = make("div", "sprites");
+      sheet.setAttribute("role", "img");
+      sheet.setAttribute("aria-label", role.sprites.alt);
+      const frames = make("div");
+      frames.style.backgroundImage = `url("${role.sprites.file}")`;
+      sheet.append(frames);
+      figure.append(make("figcaption", "", role.sprites.title), sheet);
       proof.append(figure);
     }
     for (const picture of role.images || []) {
@@ -43,11 +63,6 @@
       const links = make("p", "links");
       links.append(...role.links.map((link) => makeLink(link.url, link.text)));
       proof.append(links);
-    }
-    if (!proof.children.length) {
-      const empty = make("div", "blockout");
-      empty.append(make("span", "", role.placeholder || "Add some proof"));
-      proof.append(empty);
     }
     return proof;
   }
@@ -104,9 +119,9 @@
 
   pick(0);
 
-  // The nine Scrap Games characters drop in the first time you reach them.
+  // The Scrap Games characters drop in the first time you reach them.
   const team = document.getElementById("team");
-  team.innerHTML = `<svg viewBox="12 16 24 30">${body}</svg>`.repeat(9);
+  team.innerHTML = `<svg viewBox="12 16 24 30">${body}</svg>`.repeat(10);
   new IntersectionObserver((entries, watcher) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
     watcher.disconnect();

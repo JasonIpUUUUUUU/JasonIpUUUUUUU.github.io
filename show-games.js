@@ -15,16 +15,9 @@ function makeLink(href, text, className) {
 }
 
 function makePicture(game) {
-  if (!game.image) {
-    const empty = make("div", "blockout");
-    empty.append(make("span", "", "Screenshot, 1280 × 720"));
-    return empty;
-  }
   const image = make("img");
   image.src = game.image;
-  image.alt = `Screenshot of ${game.title}`;
-  image.width = 1280;
-  image.height = 720;
+  image.alt = `Cover art for ${game.title}`;
   return image;
 }
 
@@ -58,7 +51,8 @@ function makeGame(game) {
   if (game.code) links.append(makeLink(game.code, "Read the code"));
   if (links.children.length) details.append(links);
 
-  article.append(makePicture(game), details);
+  if (game.image) article.append(makePicture(game));
+  article.append(details);
   return article;
 }
 
@@ -76,6 +70,11 @@ function makeGame(game) {
         genre.name === "more games" ? !known.includes(game.genre) : game.genre === genre.name),
     }))
     .filter((level) => level.games.length);
+
+  // Upcoming projects come first in the menu.
+  const next = make("li");
+  next.append(makeLink("#upcoming", "coming next"));
+  document.getElementById("games-menu").append(next);
 
   for (const level of levels) {
     level.section = make("section", "level");

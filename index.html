@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <!--
   HOW TO EDIT THIS PAGE
-  Everything you need to replace is written in [square brackets].
-  Search for "[" in your editor and work down the page.
   Your games, itch.io links and descriptions go in my-games.js.
-  Your roles, music, art and writing go in my-roles.js.
+  Upcoming projects, like Scrapmancer, go in my-upcoming.js.
+  Your roles, music, art and social media go in my-roles.js.
   Colours are at the top of style.css. The mini game is in game.js.
 -->
 <html lang="en">
@@ -53,7 +52,7 @@
           in Unity.</span>
       </h1>
       <div class="intro-side">
-        <p>I'm a team lead in Hong Kong who also programs, composes, writes and makes art. I'm looking for an internship in game development or project management.</p>
+        <p>I'm a team lead in Hong Kong who also programs, composes, makes art and runs social media. I'm looking for an internship in game development or project management.</p>
         <p class="actions">
           <a class="button" href="#work">See my games</a>
           <!-- Save your CV as assets/cv.pdf and this link will work. -->
@@ -63,8 +62,8 @@
       </div>
     </section>
 
-    <!-- MINI GAME: the code is in game.js. Change the level and make it yours! -->
-    <section class="wrap game" aria-label="Playable mini game">
+    <!-- MINI GAME: hidden for now. To bring it back, uncomment the section below AND the game.js line near the bottom. -->
+    <!-- <section class="wrap game" aria-label="Playable mini game">
       <div class="stage">
         <canvas id="game" tabindex="0" role="img" aria-label="A small platform game. Run and jump to collect five cubes and reach the flag."></canvas>
         <button id="play" class="button" type="button">Play this level</button>
@@ -78,7 +77,7 @@
           <button type="button" data-key="jump">Jump</button>
         </div>
       </div>
-    </section>
+    </section> -->
 
     <section class="studio" id="studio">
       <div class="wrap studio-grid">
@@ -86,14 +85,19 @@
           <!-- Got a logo? Put it in assets and add this line above the heading:
                <img src="assets/scrap-games.png" alt="" width="160"> -->
           <h2>Scrap Games Ltd</h2>
-          <p>I founded Scrap Games Ltd to publish my own games. I'm team lead in a team of nine, and we're working towards our first release.</p>
+          <p>I founded Scrap Games Ltd to publish my own games. I lead a team of 10, and we're aiming to ship our first commercial title by June 2027.</p>
         </div>
-        <div id="team" class="team" role="img" aria-label="Nine block characters, one for each person on the team. One is orange: that's me."></div>
+        <div id="team" class="team" role="img" aria-label="Ten block characters, one for each person on the team. One is orange: that's me."></div>
         <dl>
-          <div><dt>What we're making</dt><dd>[One sentence about your current project.]</dd></div>
-          <div><dt>How we work</dt><dd>[How you plan and share out the work, and the tools you use.]</dd></div>
+          <div><dt>My job</dt><dd>Founder and team lead, from first concept to planned release</dd></div>
+          <div><dt>How we work</dt><dd>Milestones, delegated tasks and biweekly meetings</dd></div>
         </dl>
       </div>
+    </section>
+
+    <!-- UPCOMING: edit this in my-upcoming.js, not here. -->
+    <section id="upcoming">
+      <h2 class="coming-next wrap">Coming next</h2>
     </section>
 
     <!-- GAMES: edit these in my-games.js, not here. -->
@@ -119,16 +123,16 @@
     <section class="about wrap" id="about">
       <h2>About</h2>
       <div class="about-text">
-        <p>[Two or three sentences about you: how you got into making games, and what you like working on most.]</p>
-        <p>[What you're learning or building right now.]</p>
+        <p>I'm a Computer Science student at UCL and the founder of Scrap Games Ltd. I've been making games for jams since 2022, usually as the programmer and the person keeping the team on track.</p>
+        <p>I'm also President of UCL's Game Development Society, where I host weekly workshops on programming games.</p>
       </div>
       <!-- Only list things you'd be happy to answer interview questions about. -->
       <dl class="skills">
-        <div><dt>Roles</dt><dd>Team lead, programming, music, art, writing</dd></div>
+        <div><dt>Roles</dt><dd>Team lead, programming, music, art, social media</dd></div>
         <div><dt>Engines</dt><dd>Unity</dd></div>
-        <div><dt>Languages</dt><dd>C#</dd></div>
-        <div><dt>Tools</dt><dd>[Git, Blender, Aseprite]</dd></div>
-        <div><dt>Education</dt><dd>[Course, school, year]</dd></div>
+        <div><dt>Languages</dt><dd>C#, C++, C, Python, Java, Haskell</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub</dd></div>
+        <div><dt>Education</dt><dd>Computer Science BSc, UCL, 2025 to 2028</dd></div>
       </dl>
     </section>
   </main>
@@ -137,16 +141,18 @@
     <div class="wrap">
       <h2>Want to work together?</h2>
       <!-- Change the address in BOTH places on this line. -->
-      <p><a class="email" href="mailto:you@example.com">you@example.com</a></p>
-      <p class="links"><a href="#">GitHub</a> <a href="#">itch.io</a> <a href="https://www.linkedin.com/in/jason-ip-96766a365/">LinkedIn</a></p>
+      <p><a class="email" href="mailto:jasonip325@gmail.com">jasonip325@gmail.com</a></p>
+      <p class="links"><a href="https://github.com/JasonIpUUUUUUU">GitHub</a> <a href="https://kidsinatrenchcoat.itch.io/">itch.io</a> <a href="https://www.bandlab.com/gumboch">BandLab</a> <a href="https://www.linkedin.com/in/jason-ip-96766a365/">LinkedIn</a></p>
     </div>
   </footer>
 
   <script src="headline.js"></script>
   <script src="my-games.js"></script>
   <script src="show-games.js"></script>
+  <script src="my-upcoming.js"></script>
+  <script src="show-upcoming.js"></script>
   <script src="my-roles.js"></script>
   <script src="show-roles.js"></script>
-  <script src="game.js"></script>
+  <!-- Mini game, hidden for now: <script src="game.js"></script> -->
 </body>
 </html>
