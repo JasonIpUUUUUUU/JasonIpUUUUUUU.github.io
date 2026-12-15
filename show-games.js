@@ -71,6 +71,11 @@ function makeGame(game) {
     }))
     .filter((level) => level.games.length);
 
+  // Upcoming projects come first in the menu.
+  const next = make("li");
+  next.append(makeLink("#upcoming", "coming next"));
+  document.getElementById("games-menu").append(next);
+
   for (const level of levels) {
     level.section = make("section", "level");
     level.section.id = level.id;

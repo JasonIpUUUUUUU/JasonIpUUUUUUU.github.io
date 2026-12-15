@@ -44,8 +44,12 @@ const MY_ROLES = [
     text: `I make game art.`,
   },
   {
-    name: "Writer",
-    icon: "writer",
-    text: `I write for games.`,
+    name: "Social media manager",
+    icon: "social",
+    text: `I make and edit reels to promote my projects, including Scrapmancer.`,
+    links: [
+      { text: "Watch on YouTube", url: "https://www.youtube.com/@KidsInATrenchCoat" },
+      { text: "Scrapmancer on Instagram", url: "https://www.instagram.com/scrapmancer_official/" },
+    ],
   },
 ];

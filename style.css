@@ -109,6 +109,12 @@ canvas { display: block; width: 100%; height: 300px; }
 .team .visor { fill: var(--ink); }
 .team svg:first-child .body { fill: var(--accent); }
 
+/* Coming next: the banner runs to the right edge and blends into its background */
+.coming-next { padding-block: clamp(3rem, 7vw, 5rem) 1.5rem; }
+.upcoming-banner { display: block; width: 100%; max-width: 1500px; height: auto; aspect-ratio: 3; margin-left: auto; }
+.upcoming-words { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1rem 4rem; padding-block: 2rem clamp(3rem, 7vw, 5rem); }
+.upcoming-words h3 { margin-bottom: 0.75rem; font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+
 /* Games: the background takes each genre's colour as you scroll */
 .work {
   --level: var(--accent);
@@ -179,9 +185,12 @@ dd { margin: 0; font-weight: 600; }
 .contact h2 { margin-bottom: 1rem; }
 
 @media (max-width: 760px) {
-  .intro, .about, .studio-grid, .studio dl, .role-panel { grid-template-columns: 1fr; }
+  .upcoming-words, .intro, .about, .studio-grid, .studio dl, .role-panel { grid-template-columns: 1fr; }
   .skills { grid-column: 1; }
   .top nav { flex-wrap: wrap; gap: 0.25rem 0.9rem; font-size: 1rem; }
+
+  /* Zoom in on the logo, so it stays readable on a phone */
+  .upcoming-banner { aspect-ratio: 8 / 5; object-fit: cover; object-position: 43% 50%; }
 
   /* The genre becomes a bar that sticks to the top while you scroll its games */
   .work-grid { display: block; }
