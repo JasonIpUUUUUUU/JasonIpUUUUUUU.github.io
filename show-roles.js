@@ -26,6 +26,15 @@
       figure.append(make("figcaption", "", track.title), audio);
       proof.append(figure);
     }
+    // BandLab's player only loads once someone picks this role.
+    for (const track of role.bandlab || []) {
+      const figure = make("figure");
+      const player = make("iframe");
+      player.src = `https://www.bandlab.com/embed/?id=${track.id}`;
+      player.title = `BandLab player: ${track.title}`;
+      figure.append(make("figcaption", "", track.title), player);
+      proof.append(figure);
+    }
     for (const picture of role.images || []) {
       const image = make("img");
       image.src = picture.file;
@@ -43,11 +52,6 @@
       const links = make("p", "links");
       links.append(...role.links.map((link) => makeLink(link.url, link.text)));
       proof.append(links);
-    }
-    if (!proof.children.length) {
-      const empty = make("div", "blockout");
-      empty.append(make("span", "", role.placeholder || "Add some proof"));
-      proof.append(empty);
     }
     return proof;
   }
@@ -104,9 +108,9 @@
 
   pick(0);
 
-  // The nine Scrap Games characters drop in the first time you reach them.
+  // The Scrap Games characters drop in the first time you reach them.
   const team = document.getElementById("team");
-  team.innerHTML = `<svg viewBox="12 16 24 30">${body}</svg>`.repeat(9);
+  team.innerHTML = `<svg viewBox="12 16 24 30">${body}</svg>`.repeat(10);
   new IntersectionObserver((entries, watcher) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
     watcher.disconnect();
