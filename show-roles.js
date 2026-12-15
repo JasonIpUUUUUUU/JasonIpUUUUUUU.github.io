@@ -35,6 +35,17 @@
       figure.append(make("figcaption", "", track.title), player);
       proof.append(figure);
     }
+    if (role.sprites) {
+      const figure = make("figure");
+      const sheet = make("div", "sprites");
+      sheet.setAttribute("role", "img");
+      sheet.setAttribute("aria-label", role.sprites.alt);
+      const frames = make("div");
+      frames.style.backgroundImage = `url("${role.sprites.file}")`;
+      sheet.append(frames);
+      figure.append(make("figcaption", "", role.sprites.title), sheet);
+      proof.append(figure);
+    }
     for (const picture of role.images || []) {
       const image = make("img");
       image.src = picture.file;

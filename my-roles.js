@@ -4,6 +4,7 @@
 //   tracks:  [{ title: "Boss theme", file: "assets/boss-theme.mp3" }],
 //   bandlab: [{ title: "Boss theme", id: "the part after revId= in the track's link" }],
 //   images:  [{ file: "assets/concept-art.jpg", alt: "Describe the picture" }],
+//   sprites: one picture with two animation frames, the second directly below the first.
 //   code:    `paste a short piece of C# here`,
 //   writing: `paste a short piece of dialogue or story here`,
 //   links:   [{ text: "See the project plan", url: "https://..." }],
@@ -41,7 +42,13 @@ const MY_ROLES = [
   {
     name: "Artist",
     icon: "artist",
-    text: `I make game art.`,
+    text: `I make simple pixel art, and animate using tweening and skeletal animation.`,
+    sprites: {
+      file: "assets/my-space-sprites.png",
+      title: "Sprites for My Space Is Getting Invaded!!!",
+      alt: "Animated pixel art: rockets, drones and probes above a row of aliens",
+    },
+    links: [{ text: "See them in the game", url: "https://kidsinatrenchcoat.itch.io/my-space-is-getting-invaded" }],
   },
   {
     name: "Social media manager",

@@ -37,7 +37,7 @@ const MY_GAMES = [
     itch: "https://kidsinatrenchcoat.itch.io/my-space-is-getting-invaded",
     image: "assets/my-space-is-getting-invaded.webp",
     description: `A tower defence puzzle where you play the alien. Evil Dudeman just wants some sleep, so use your army to see off the invaders who keep waking him.`,
-    myPart: `Music, including the synthwave menu theme.`,
+    myPart: `Pixel art and music, including the synthwave menu theme.`,
     madeWith: "Unity, C#",
     team: "",
     time: "Pixel Forge Mega Jam 2026",
