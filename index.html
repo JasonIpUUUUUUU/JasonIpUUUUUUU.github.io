@@ -3,6 +3,7 @@
   HOW TO EDIT THIS PAGE
   Everything you need to replace is written in [square brackets].
   Search for "[" in your editor and work down the page.
+  Your games, itch.io links and descriptions go in my-games.js.
   Colours are at the top of style.css. The mini game is in game.js.
 -->
 <html lang="en">
@@ -37,7 +38,7 @@
   <main>
     <!-- INTRO: say what you do and what job you want, in two sentences. -->
     <section class="intro wrap">
-      <h1>I make [kind of games] in [your engine].</h1>
+      <h1>I make [kind of games] in Unity.</h1>
       <div class="intro-side">
         <p>I'm a [gameplay programmer / level designer / solo developer] based in [city], looking for [junior role / internship].</p>
         <p class="actions">
@@ -65,66 +66,11 @@
       </div>
     </section>
 
-    <!-- GAMES: put your best one first. Three good projects beat ten unfinished ones. -->
+    <!-- GAMES: edit these in my-games.js, not here. -->
     <section class="work wrap" id="work">
       <h2>Games</h2>
-
-      <!-- ===== PROJECT 1 (large) ===== -->
-      <article class="project featured">
-        <!--
-          To use a real picture, replace the whole <div class="blockout"> with:
-          <img src="assets/my-game.jpg" alt="Describe what is happening in the shot" width="1280" height="720">
-          For a silent gameplay clip:
-          <video src="assets/my-game.mp4" controls muted loop playsinline poster="assets/my-game.jpg"></video>
-        -->
-        <div class="blockout"><span>Gameplay clip or screenshot, 1280 × 720</span></div>
-        <div class="details">
-          <h3>[Game title]</h3>
-          <p>[One sentence: what the player does and what makes it interesting.]</p>
-          <p><strong>My part:</strong> [What you personally built. Be specific, for example "enemy AI, the grappling hook and the save system".]</p>
-          <p><strong>Hardest problem:</strong> [One problem you hit and how you solved it. Interviewers will ask about this.]</p>
-          <dl>
-            <div><dt>Engine</dt><dd>[Engine, language]</dd></div>
-            <div><dt>Team</dt><dd>[Solo / 4 people]</dd></div>
-            <div><dt>Time</dt><dd>[6 weeks, 2026]</dd></div>
-          </dl>
-          <!-- Replace each # with a real link, or delete the ones you don't need. -->
-          <p class="links"><a href="#">Play it</a> <a href="#">Watch trailer</a> <a href="#">Read the code</a></p>
-        </div>
-      </article>
-
-      <!-- ===== PROJECT 2. To add another, copy from here... ===== -->
-      <article class="project">
-        <div class="blockout"><span>Screenshot, 1280 × 720</span></div>
-        <div class="details">
-          <h3>[Game title]</h3>
-          <p>[One sentence about the game.]</p>
-          <p><strong>My part:</strong> [What you built.]</p>
-          <dl>
-            <div><dt>Engine</dt><dd>[Engine]</dd></div>
-            <div><dt>Team</dt><dd>[Solo]</dd></div>
-            <div><dt>Time</dt><dd>[48-hour jam]</dd></div>
-          </dl>
-          <p class="links"><a href="#">Play it</a> <a href="#">Read the code</a></p>
-        </div>
-      </article>
-      <!-- ===== ...to here, and paste it below. ===== -->
-
-      <!-- ===== PROJECT 3 ===== -->
-      <article class="project">
-        <div class="blockout"><span>Screenshot, 1280 × 720</span></div>
-        <div class="details">
-          <h3>[Game or prototype title]</h3>
-          <p>[One sentence. A single polished mechanic counts as a project.]</p>
-          <p><strong>My part:</strong> [What you built.]</p>
-          <dl>
-            <div><dt>Engine</dt><dd>[Engine]</dd></div>
-            <div><dt>Team</dt><dd>[Solo]</dd></div>
-            <div><dt>Time</dt><dd>[2 weeks]</dd></div>
-          </dl>
-          <p class="links"><a href="#">Play it</a> <a href="#">Read the code</a></p>
-        </div>
-      </article>
+      <div id="games-list"></div>
+      <noscript><p>Turn on JavaScript to see my games here.</p></noscript>
     </section>
 
     <section class="about wrap" id="about">
@@ -135,8 +81,8 @@
       </div>
       <!-- Only list things you'd be happy to answer interview questions about. -->
       <dl class="skills">
-        <div><dt>Engines</dt><dd>[Engine, engine]</dd></div>
-        <div><dt>Languages</dt><dd>[Language, language]</dd></div>
+        <div><dt>Engines</dt><dd>Unity</dd></div>
+        <div><dt>Languages</dt><dd>C#</dd></div>
         <div><dt>Tools</dt><dd>[Git, Blender, Aseprite]</dd></div>
         <div><dt>Education</dt><dd>[Course, school, year]</dd></div>
       </dl>
@@ -152,6 +98,8 @@
     </div>
   </footer>
 
+  <script src="my-games.js"></script>
+  <script src="show-games.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
