@@ -17,6 +17,20 @@
 
   function makeProof(role) {
     const proof = make("div", "proof");
+    // Covers of games from my-games.js, found by title.
+    const games = (role.games || []).map((title) => MY_GAMES.find((game) => game.title === title)).filter(Boolean);
+    if (games.length) {
+      const grid = make("div", "covers");
+      for (const game of games) {
+        const tile = makeLink(game.itch, "", "cover");
+        const image = makePicture(game);
+        image.alt = "";
+        image.sizes = "(max-width: 760px) 45vw, 300px";
+        tile.append(image, make("span", "", game.title));
+        grid.append(tile);
+      }
+      proof.append(grid);
+    }
     for (const track of role.tracks || []) {
       const figure = make("figure");
       const audio = make("audio");
@@ -48,6 +62,7 @@
     }
     for (const picture of role.images || []) {
       const image = make("img");
+      image.loading = "lazy";
       image.src = picture.file;
       image.alt = picture.alt || "";
       proof.append(image);
@@ -67,7 +82,7 @@
     return proof;
   }
 
-  function pick(index) {
+  function pick(index, slide = true) {
     const role = MY_ROLES[index];
     [...tabs.children].forEach((tab, i) => {
       tab.setAttribute("aria-selected", String(i === index));
@@ -76,7 +91,14 @@
     const words = make("div");
     words.append(make("h3", "", role.name), make("p", "", role.text));
     panel.setAttribute("aria-labelledby", tabs.children[index].id);
-    panel.replaceChildren(words, makeProof(role));
+    const proof = makeProof(role);
+    panel.replaceChildren(words, proof);
+    if (slide && !lessMotion.matches) {
+      proof.animate(
+        [{ transform: "translateX(2.5rem)", opacity: 0 }, { transform: "none", opacity: 1 }],
+        { duration: 350, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+      );
+    }
   }
 
   MY_ROLES.forEach((role, i) => {
@@ -94,13 +116,6 @@
     tabs.append(tab);
   });
 
-  function hop(element) {
-    element.animate(
-      [{ transform: "none", easing: "ease-out" }, { transform: "translateY(-22%)", easing: "ease-in" }, { transform: "none" }],
-      { duration: 320 },
-    );
-  }
-
   // Arrow keys move between characters, like a real character select.
   tabs.addEventListener("keydown", (event) => {
     const now = [...tabs.children].indexOf(document.activeElement);
@@ -117,7 +132,7 @@
     tabs.children[next].click();
   });
 
-  pick(0);
+  pick(0, false);
 
   // The Scrap Games characters drop in the first time you reach them.
   const team = document.getElementById("team");
@@ -127,4 +142,7 @@
     watcher.disconnect();
     if (!lessMotion.matches) [...team.children].forEach((person, i) => dropIn(person, i * 70));
   }, { threshold: 0.4 }).observe(team);
+  for (const person of team.children) {
+    person.addEventListener("pointerenter", () => { if (!lessMotion.matches) hop(person); });
+  }
 }

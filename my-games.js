@@ -7,6 +7,7 @@
 // - Leave a line as "" and it won't show on the page.
 // - Games with a genre that isn't in GENRES go under "more games" at the end.
 // - For a picture, put it in the assets folder and write image: "assets/my-game.jpg".
+//   imageSmall is optional: an 800-pixel-wide copy that loads faster on phones.
 // - Write text between the ` marks. It can run over several lines.
 
 // The order here is the order people scroll through.
@@ -36,6 +37,7 @@ const MY_GAMES = [
     title: "My Space Is Getting Invaded!!!",
     itch: "https://kidsinatrenchcoat.itch.io/my-space-is-getting-invaded",
     image: "assets/my-space-is-getting-invaded.webp",
+    imageSmall: "assets/my-space-is-getting-invaded-small.webp",
     description: `A tower defence puzzle where you play the alien. Evil Dudeman just wants some sleep, so use your army to see off the invaders who keep waking him.`,
     myPart: `Pixel art and music, including the synthwave menu theme.`,
     madeWith: "Unity, C#",
@@ -48,6 +50,7 @@ const MY_GAMES = [
     title: "Goldbullet",
     itch: "https://kidsinatrenchcoat.itch.io/goldbullet",
     image: "assets/goldbullet.webp",
+    imageSmall: "assets/goldbullet-small.webp",
     description: `You're a sniper hired to clear out zombies that only golden bullets can kill. Take down as many as you can with as few shots as possible.`,
     myPart: ``,
     madeWith: "Unity, C#",
@@ -60,6 +63,7 @@ const MY_GAMES = [
     title: "Exchange of Arms",
     itch: "https://kidsinatrenchcoat.itch.io/exchange-of-arms",
     image: "assets/exchange-of-arms.webp",
+    imageSmall: "assets/exchange-of-arms-small.webp",
     description: `A boss rush shooter where you duel the world's strongest fighters, win items from them and finally face a deity.`,
     myPart: `Sole programmer. I also shared out work between the artists, led the composers and arranged playtesting.`,
     madeWith: "Unity, C#",
@@ -72,6 +76,7 @@ const MY_GAMES = [
     title: "Do No Harm",
     itch: "https://kidsinatrenchcoat.itch.io/jammin",
     image: "assets/do-no-harm.webp",
+    imageSmall: "assets/do-no-harm-small.webp",
     description: `An endless survival shooter where your bullets can't hurt anyone. Knock back the horde and keep your mercenaries alive with a healing crossbow.`,
     myPart: `Sole programmer. I built all the gameplay systems, led the artists and coordinated playtesting.`,
     madeWith: "Unity, C#",
@@ -84,6 +89,7 @@ const MY_GAMES = [
     title: "Diplomatic Dictation",
     itch: "https://kidsinatrenchcoat.itch.io/diplomatic-dictation",
     image: "assets/diplomatic-dictation.webp",
+    imageSmall: "assets/diplomatic-dictation-small.webp",
     description: `You're a translator for politicians. Make what they say sound good, or lose your job and your life.`,
     myPart: `Sole programmer. I directed the team and kept the game in step with its story. It placed 4th in the jam.`,
     madeWith: "",
@@ -96,6 +102,7 @@ const MY_GAMES = [
     title: "Who's Your Lord",
     itch: "https://kidsinatrenchcoat.itch.io/ironmouse-vtuber-simulator",
     image: "assets/whos-your-lord.webp",
+    imageSmall: "assets/whos-your-lord-small.webp",
     description: `You have 15 days of streaming to win enough followers for a presidential election in hell. Balance money, sleep and your sanity.`,
     myPart: `Sole programmer. I led an artist and a composer, and shaped the gameplay loop around the judging criteria. It placed 9th in the jam.`,
     madeWith: "Unity, C#",

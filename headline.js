@@ -41,13 +41,38 @@ function dropIn(element, delay = 0) {
   );
 }
 
+// A little jump on the spot.
+function hop(element) {
+  element.animate(
+    [{ transform: "none", easing: "ease-out" }, { transform: "translateY(-22%)", easing: "ease-in" }, { transform: "none" }],
+    { duration: 320 },
+  );
+}
+
+// Slides something up into place the first time it comes into view.
+const risers = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    risers.unobserve(entry.target);
+    entry.target.animate(
+      [{ transform: "translateY(4rem)" }, { transform: "none" }],
+      { duration: 600, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+    );
+  }
+});
+function riseIn(element) {
+  if (!lessMotion.matches) risers.observe(element);
+}
+
 {
   const block = document.getElementById("genre");
   const words = block.dataset.words.split(",").map((word) => word.trim());
   let current = 0;
+  let onScreen = true;
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; }).observe(block);
   setInterval(() => {
-    // Wait while the tab is hidden or someone is pointing at the word.
-    if (document.hidden || block.matches(":hover")) return;
+    // Wait while nobody can see the word, or someone is pointing at it.
+    if (!onScreen || document.hidden || block.matches(":hover")) return;
     current = (current + 1) % words.length;
     dropWord(block, words[current]);
   }, HEADLINE.wait);

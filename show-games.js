@@ -16,8 +16,14 @@ function makeLink(href, text, className) {
 
 function makePicture(game) {
   const image = make("img");
-  image.src = game.image;
   image.alt = `Cover art for ${game.title}`;
+  image.loading = "lazy"; // only downloads when someone scrolls near it
+  image.decoding = "async";
+  if (game.imageSmall) {
+    image.srcset = `${game.imageSmall} 800w, ${game.image} 1200w`;
+    image.sizes = "(max-width: 760px) 75vw, 600px";
+  }
+  image.src = game.image;
   return image;
 }
 
@@ -81,6 +87,7 @@ function makeGame(game) {
     level.section.id = level.id;
     level.section.append(make("h3", "sr-only", level.name), ...level.games.map(makeGame));
     document.getElementById("games-list").append(level.section);
+    for (const card of level.section.querySelectorAll(".project")) riseIn(card);
 
     // One link beside the games, and one in the menu at the top.
     level.link = makeLink(`#${level.id}`, level.name);
@@ -113,7 +120,12 @@ function makeGame(game) {
     enter(passed.at(-1) || levels[0]);
   }
   if (levels.length) {
-    window.addEventListener("scroll", checkLevel, { passive: true });
+    let waiting = false;
+    window.addEventListener("scroll", () => {
+      if (waiting) return; // check once per frame at most
+      waiting = true;
+      requestAnimationFrame(() => { waiting = false; checkLevel(); });
+    }, { passive: true });
     window.addEventListener("resize", checkLevel);
   }
 }

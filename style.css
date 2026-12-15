@@ -96,7 +96,7 @@ canvas { display: block; width: 100%; height: 300px; }
 @media (pointer: coarse) { .touch { display: flex; } .keys { display: none; } }
 
 /* Scrap Games */
-.studio { margin-top: clamp(4rem, 9vw, 7rem); padding-block: clamp(3.5rem, 8vw, 6rem); background: var(--ink); color: var(--page); }
+.studio { margin-top: clamp(1rem, 3vw, 2.5rem); padding-block: clamp(3.5rem, 8vw, 6rem); background: var(--ink); color: var(--page); }
 .studio :focus-visible { outline-color: var(--page); }
 .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; align-items: end; }
 .studio h2 { margin-bottom: 1rem; }
@@ -109,11 +109,41 @@ canvas { display: block; width: 100%; height: 300px; }
 .team .visor { fill: var(--ink); }
 .team svg:first-child .body { fill: var(--accent); }
 
-/* Coming next: the banner runs to the right edge and blends into its background */
-.coming-next { padding-block: clamp(3rem, 7vw, 5rem) 1.5rem; }
-.upcoming-banner { display: block; width: 100%; max-width: 1500px; height: auto; aspect-ratio: 3; margin-left: auto; }
-.upcoming-words { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1rem 4rem; padding-block: 2rem clamp(3rem, 7vw, 5rem); }
-.upcoming-words h3 { margin-bottom: 0.75rem; font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+/* Coming next */
+.coming-next { padding-top: clamp(3rem, 7vw, 5rem); }
+.upcoming { position: relative; overflow: hidden; padding-block: 2rem clamp(3rem, 7vw, 5rem); }
+.upcoming-banner { display: block; width: 100%; height: auto; }
+.upcoming-summary { font-size: 1.25rem; margin: 1.5rem 0; }
+.upcoming-words { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1rem 3rem; margin-bottom: 1rem; }
+.upcoming-words h4 { margin-bottom: 0.5rem; }
+.upcoming-words h4 + p::first-letter { text-transform: uppercase; }
+.upcoming .links span { font-weight: 400; }
+.has-hero .wrap > * { max-width: 50rem; }
+
+.logo { position: relative; width: min(100%, 40rem); aspect-ratio: 714 / 248; background: url("assets/scrapmancer-shadow.webp") 0 0 / 100% 100%; }
+.logo-letter { position: absolute; background: url("assets/scrapmancer-letters.webp") no-repeat; }
+
+/* The character leans in from the bottom right corner, where the artwork is cropped */
+.hero { position: absolute; right: 0; bottom: 0; width: clamp(15rem, 27vw, 27rem); aspect-ratio: 268 / 323; pointer-events: none; }
+.hero-hero { display: block; width: 100%; height: auto; transform-origin: 100% 100%; }
+.hero-scrap { position: absolute; left: 0; top: 74%; width: 27%; height: auto; }
+
+.waiting .logo-letter { opacity: 0; }
+.waiting .hero { transform: translate(40%, 100%); }
+.arrived .logo-letter { animation: letter-land 0.55s backwards; }
+.arrived .hero { animation: lean-in 0.8s 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) backwards; }
+.on-screen .hero-hero { animation: breathe 3.5s ease-in-out infinite alternate; }
+.on-screen .hero-scrap { animation: hover 2.6s ease-in-out infinite alternate; }
+@keyframes letter-land {
+  0% { opacity: 0; transform: translateY(-5rem) rotate(-14deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  20% { opacity: 1; }
+  60% { transform: none; animation-timing-function: ease-out; }
+  80% { transform: translateY(-0.6rem) rotate(3deg); animation-timing-function: ease-in; }
+  100% { transform: none; }
+}
+@keyframes lean-in { from { transform: translate(40%, 100%); } }
+@keyframes breathe { to { transform: scale(1.025, 1.04); } }
+@keyframes hover { from { transform: translateY(12%) rotate(-8deg); } to { transform: translateY(-22%) rotate(12deg); } }
 
 /* Games: the background takes each genre's colour as you scroll */
 .work {
@@ -140,15 +170,6 @@ canvas { display: block; width: 100%; height: 300px; }
 .project img, .project video { display: block; width: 100%; height: auto; aspect-ratio: 63 / 50; object-fit: cover; }
 h4 { margin: 0; font-size: 1.45rem; font-weight: 700; font-stretch: 118%; line-height: 1.08; }
 .project h4 { margin-bottom: 0.75rem; }
-.blockout {
-  aspect-ratio: 16 / 9;
-  display: flex; align-items: end; padding: 1rem;
-  background:
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
-    var(--block);
-}
-.blockout span { background: var(--page); padding: 0.2rem 0.6rem; font-size: 0.9rem; }
 dl { margin: 0; }
 dt { color: var(--soft-ink); font-size: 0.9rem; }
 dd { margin: 0; font-weight: 600; }
@@ -164,9 +185,15 @@ dd { margin: 0; font-weight: 600; }
 .role svg { display: block; width: min(100%, 7rem); margin: 0 auto 0.6rem; fill: var(--ink); }
 .role .visor { fill: var(--accent); }
 .role[aria-selected="true"] .visor { fill: var(--page); }
-.role-panel { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem 3rem; padding-top: 2rem; min-height: 11rem; align-items: start; }
+.role-panel { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem 3rem; padding-top: 2rem; min-height: 24rem; align-items: start; }
 .role-panel h3 { margin-bottom: 0.75rem; }
 .proof { display: grid; gap: 1rem; min-width: 0; }
+/* Game covers used as proof */
+.covers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.cover { background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+.cover img { aspect-ratio: 16 / 10; object-fit: cover; }
+.cover span { display: block; padding: 0.6rem 0.9rem; }
+.cover:hover { background: var(--accent); color: var(--ink); }
 .proof img { display: block; width: 100%; height: auto; }
 .proof figure, .proof blockquote, .proof pre { margin: 0; }
 .proof iframe { display: block; width: 100%; height: 13rem; margin-top: 0.4rem; border: 0; background: var(--block); }
@@ -181,7 +208,8 @@ dd { margin: 0; font-weight: 600; }
 
 /* About */
 .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem 3rem; padding-block: clamp(4rem, 9vw, 7rem); }
-.skills { grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; }
+.skills { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 1.25rem 2rem; padding-top: 1rem; }
+.skills div { max-width: 15rem; }
 
 /* Contact */
 .contact { background: var(--accent); padding-block: clamp(3rem, 7vw, 5rem); }
@@ -191,11 +219,13 @@ dd { margin: 0; font-weight: 600; }
 
 @media (max-width: 760px) {
   .upcoming-words, .intro, .about, .studio-grid, .studio dl, .role-panel { grid-template-columns: 1fr; }
-  .skills { grid-column: 1; }
+  .skills { grid-template-columns: 1fr 1fr; justify-content: stretch; }
   .top nav { flex-wrap: wrap; gap: 0.25rem 0.9rem; font-size: 1rem; }
 
-  /* Zoom in on the logo, so it stays readable on a phone */
-  .upcoming-banner { aspect-ratio: 8 / 5; object-fit: cover; object-position: 43% 50%; }
+  /* The character sits under the text, still in the corner */
+  .upcoming { padding-block: 1.5rem 0; }
+  .upcoming-words { gap: 0.5rem; }
+  .hero { position: relative; margin: 1rem 0 0 auto; width: 62vw; max-width: 20rem; }
 
   /* The genre becomes a bar that sticks to the top while you scroll its games */
   .work-grid { display: block; }

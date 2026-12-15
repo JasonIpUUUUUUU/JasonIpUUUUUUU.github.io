@@ -1,6 +1,7 @@
 // YOUR ROLES: what shows when someone picks a character in the Skills section.
 //
 // Add proof to each role using any of these. Leave them out if you don't need them.
+//   games:   ["Non-Stop-Nun"],   shows the cover. Use the exact title from my-games.js.
 //   tracks:  [{ title: "Boss theme", file: "assets/boss-theme.mp3" }],
 //   bandlab: [{ title: "Boss theme", id: "the part after revId= in the track's link" }],
 //   images:  [{ file: "assets/concept-art.jpg", alt: "Describe the picture" }],
@@ -16,16 +17,14 @@ const MY_ROLES = [
     name: "Team lead",
     icon: "lead",
     text: `I founded Scrap Games Ltd and lead a team of 10, using milestones, delegated tasks and biweekly meetings. I've also led artists, composers and programmers through five game jams, and I'm President of UCL's Game Development Society.`,
-    links: [
-      { text: "Play Non-Stop-Nun, made by a team I led in 4 days", url: "https://kidsinatrenchcoat.itch.io/non-stop-nun" },
-    ],
+    games: ["Non-Stop-Nun", "Diplomatic Dictation"],
   },
   {
     name: "Programmer",
     icon: "programmer",
     text: `I build games in Unity with C#, and was the only programmer on four of my game jam games. I also use C++, C, Python, Java and Haskell.`,
+    games: ["Exchange of Arms", "Who's Your Lord", "Do No Harm", "Diplomatic Dictation"],
     links: [
-      { text: "Play Exchange of Arms", url: "https://kidsinatrenchcoat.itch.io/exchange-of-arms" },
       { text: "See my code on GitHub", url: "https://github.com/JasonIpUUUUUUU" },
     ],
   },
@@ -54,6 +53,7 @@ const MY_ROLES = [
     name: "Social media manager",
     icon: "social",
     text: `I make and edit reels to promote my projects, including Scrapmancer.`,
+    images: [{ file: "assets/scrapmancer-banner.webp", alt: "Scrapmancer banner with its Instagram, TikTok and X accounts" }],
     links: [
       { text: "Watch on YouTube", url: "https://www.youtube.com/@KidsInATrenchCoat" },
       { text: "Scrapmancer on Instagram", url: "https://www.instagram.com/scrapmancer_official/" },
