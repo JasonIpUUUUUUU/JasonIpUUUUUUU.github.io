@@ -1,0 +1,110 @@
+/* The look is based on a "greybox" level: plain blocks and measuring grids,
+   with one bright colour. Change these values to restyle the whole site
+   (the mini game uses them too). */
+:root {
+  --page: #e8eaed;
+  --block: #d3d7dc;
+  --grid: #bcc2c9;
+  --ink: #1c2026;
+  --soft-ink: #4b525c;
+  --accent: #f47a20;
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font);
+}
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+h1, h2, h3 { font-stretch: 118%; line-height: 1.08; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 4rem); font-weight: 750; letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 700; letter-spacing: -0.015em; }
+h3 { font-size: 1.45rem; font-weight: 700; }
+p { margin: 0 0 1rem; max-width: 62ch; }
+
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--page); padding: 0.5rem 1rem; z-index: 2; }
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font: 600 1rem/1.3 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: #363d47; }
+
+/* Header and intro */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem; }
+.top a { text-decoration: none; }
+.top nav a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.name { font-weight: 700; }
+.top nav { display: flex; gap: 1.5rem; }
+.intro { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.5rem 4rem; align-items: end; padding-block: clamp(2rem, 5vw, 4rem) 2.5rem; }
+.intro p:last-child { margin-bottom: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+
+/* Mini game */
+.stage { position: relative; background: var(--block); }
+canvas { display: block; width: 100%; height: 300px; }
+#play { position: absolute; left: 50%; top: 14%; transform: translate(-50%, -50%); }
+.game-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding-top: 0.75rem; }
+.game-bar p { margin: 0; }
+.keys { color: var(--soft-ink); }
+.touch { display: none; width: 100%; gap: 0.5rem; padding-top: 0.5rem; }
+.touch button {
+  flex: 1; min-height: 52px; border: 0; background: var(--block); color: var(--ink);
+  font: 600 1.1rem var(--font); touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.touch button:active { background: var(--grid); }
+@media (pointer: coarse) { .touch { display: flex; } .keys { display: none; } }
+
+/* Games */
+.work { padding-top: clamp(4rem, 9vw, 7rem); }
+.project { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem 3rem; align-items: start; padding-top: 3.5rem; }
+.project.featured { grid-template-columns: 1.6fr 1fr; padding-top: 2rem; }
+.project img, .project video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.project h3 { margin-bottom: 0.75rem; }
+.blockout {
+  aspect-ratio: 16 / 9;
+  display: flex; align-items: end; padding: 1rem;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--block);
+}
+.featured .blockout { background-color: var(--accent); --grid: #d9640f; }
+.blockout span { background: var(--page); padding: 0.2rem 0.6rem; font-size: 0.9rem; }
+dl { margin: 0; }
+dt { color: var(--soft-ink); font-size: 0.9rem; }
+dd { margin: 0; font-weight: 600; }
+.project dl { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-bottom: 1.25rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-weight: 600; margin: 0; }
+
+/* About */
+.about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem 3rem; padding-block: clamp(4rem, 9vw, 7rem); }
+.skills { grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; }
+
+/* Contact */
+.contact { background: var(--accent); padding-block: clamp(3rem, 7vw, 5rem); }
+.contact a { text-decoration-color: var(--ink); }
+.email { font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 600; overflow-wrap: anywhere; }
+.contact h2 { margin-bottom: 1rem; }
+
+@media (max-width: 760px) {
+  .intro, .project, .project.featured, .about { grid-template-columns: 1fr; }
+  .skills { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

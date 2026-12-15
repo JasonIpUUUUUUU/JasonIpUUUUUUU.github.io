@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+  HOW TO EDIT THIS PAGE
+  Everything you need to replace is written in [square brackets].
+  Search for "[" in your editor and work down the page.
+  Colours are at the top of style.css. The mini game is in game.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Your Name], game developer</title>
+  <meta name="description" content="Games and prototypes by [Your Name], a game developer looking for [type of role].">
+
+  <!-- What people see when you paste your link into LinkedIn, Discord, etc. -->
+  <meta property="og:title" content="[Your Name], game developer">
+  <meta property="og:description" content="Games and prototypes by [Your Name].">
+
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to my games</a>
+
+  <header class="top wrap">
+    <a class="name" href="#">[Your Name]</a>
+    <nav aria-label="Main">
+      <a href="#work">Games</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INTRO: say what you do and what job you want, in two sentences. -->
+    <section class="intro wrap">
+      <h1>I make [kind of games] in [your engine].</h1>
+      <div class="intro-side">
+        <p>I'm a [gameplay programmer / level designer / solo developer] based in [city], looking for [junior role / internship].</p>
+        <p class="actions">
+          <a class="button" href="#work">See my games</a>
+          <!-- Save your CV as assets/cv.pdf and this link will work. -->
+          <a href="assets/cv.pdf">Download CV</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- MINI GAME: the code is in game.js. Change the level and make it yours! -->
+    <section class="wrap game" aria-label="Playable mini game">
+      <div class="stage">
+        <canvas id="game" tabindex="0" role="img" aria-label="A small platform game. Run and jump to collect five cubes and reach the flag."></canvas>
+        <button id="play" class="button" type="button">Play this level</button>
+      </div>
+      <div class="game-bar">
+        <p id="status" role="status">Collect all five cubes, then reach the flag.</p>
+        <p class="keys">Move with A and D or the arrow keys. Jump with Space.</p>
+        <div class="touch">
+          <button type="button" data-key="left" aria-label="Move left">←</button>
+          <button type="button" data-key="right" aria-label="Move right">→</button>
+          <button type="button" data-key="jump">Jump</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES: put your best one first. Three good projects beat ten unfinished ones. -->
+    <section class="work wrap" id="work">
+      <h2>Games</h2>
+
+      <!-- ===== PROJECT 1 (large) ===== -->
+      <article class="project featured">
+        <!--
+          To use a real picture, replace the whole <div class="blockout"> with:
+          <img src="assets/my-game.jpg" alt="Describe what is happening in the shot" width="1280" height="720">
+          For a silent gameplay clip:
+          <video src="assets/my-game.mp4" controls muted loop playsinline poster="assets/my-game.jpg"></video>
+        -->
+        <div class="blockout"><span>Gameplay clip or screenshot, 1280 × 720</span></div>
+        <div class="details">
+          <h3>[Game title]</h3>
+          <p>[One sentence: what the player does and what makes it interesting.]</p>
+          <p><strong>My part:</strong> [What you personally built. Be specific, for example "enemy AI, the grappling hook and the save system".]</p>
+          <p><strong>Hardest problem:</strong> [One problem you hit and how you solved it. Interviewers will ask about this.]</p>
+          <dl>
+            <div><dt>Engine</dt><dd>[Engine, language]</dd></div>
+            <div><dt>Team</dt><dd>[Solo / 4 people]</dd></div>
+            <div><dt>Time</dt><dd>[6 weeks, 2026]</dd></div>
+          </dl>
+          <!-- Replace each # with a real link, or delete the ones you don't need. -->
+          <p class="links"><a href="#">Play it</a> <a href="#">Watch trailer</a> <a href="#">Read the code</a></p>
+        </div>
+      </article>
+
+      <!-- ===== PROJECT 2. To add another, copy from here... ===== -->
+      <article class="project">
+        <div class="blockout"><span>Screenshot, 1280 × 720</span></div>
+        <div class="details">
+          <h3>[Game title]</h3>
+          <p>[One sentence about the game.]</p>
+          <p><strong>My part:</strong> [What you built.]</p>
+          <dl>
+            <div><dt>Engine</dt><dd>[Engine]</dd></div>
+            <div><dt>Team</dt><dd>[Solo]</dd></div>
+            <div><dt>Time</dt><dd>[48-hour jam]</dd></div>
+          </dl>
+          <p class="links"><a href="#">Play it</a> <a href="#">Read the code</a></p>
+        </div>
+      </article>
+      <!-- ===== ...to here, and paste it below. ===== -->
+
+      <!-- ===== PROJECT 3 ===== -->
+      <article class="project">
+        <div class="blockout"><span>Screenshot, 1280 × 720</span></div>
+        <div class="details">
+          <h3>[Game or prototype title]</h3>
+          <p>[One sentence. A single polished mechanic counts as a project.]</p>
+          <p><strong>My part:</strong> [What you built.]</p>
+          <dl>
+            <div><dt>Engine</dt><dd>[Engine]</dd></div>
+            <div><dt>Team</dt><dd>[Solo]</dd></div>
+            <div><dt>Time</dt><dd>[2 weeks]</dd></div>
+          </dl>
+          <p class="links"><a href="#">Play it</a> <a href="#">Read the code</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="about wrap" id="about">
+      <h2>About</h2>
+      <div class="about-text">
+        <p>[Two or three sentences about you: how you got into making games, and what you like working on most.]</p>
+        <p>[What you're learning or building right now.]</p>
+      </div>
+      <!-- Only list things you'd be happy to answer interview questions about. -->
+      <dl class="skills">
+        <div><dt>Engines</dt><dd>[Engine, engine]</dd></div>
+        <div><dt>Languages</dt><dd>[Language, language]</dd></div>
+        <div><dt>Tools</dt><dd>[Git, Blender, Aseprite]</dd></div>
+        <div><dt>Education</dt><dd>[Course, school, year]</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Want to work together?</h2>
+      <!-- Change the address in BOTH places on this line. -->
+      <p><a class="email" href="mailto:you@example.com">you@example.com</a></p>
+      <p class="links"><a href="#">GitHub</a> <a href="#">itch.io</a> <a href="#">LinkedIn</a></p>
+    </div>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
